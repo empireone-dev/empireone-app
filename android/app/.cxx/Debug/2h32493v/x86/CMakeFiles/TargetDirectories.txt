@@ -1,0 +1,2 @@
+C:/Web Development/EmpireOne/empireone/android/app/.cxx/Debug/2h32493v/x86/CMakeFiles/edit_cache.dir
+C:/Web Development/EmpireOne/empireone/android/app/.cxx/Debug/2h32493v/x86/CMakeFiles/rebuild_cache.dir
