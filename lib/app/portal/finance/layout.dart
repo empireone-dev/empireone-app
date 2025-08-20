@@ -19,7 +19,7 @@ class _FinanceLayoutState extends State<FinanceLayout> {
     print('applicant');
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.blue.shade900,
+        backgroundColor: primaryColor,
         title: Text(
           'Hi Marlou',
           style: TextStyle(color: Colors.white),
@@ -48,8 +48,8 @@ class _FinanceLayoutState extends State<FinanceLayout> {
           Icon(Icons.account_circle_outlined,
               size: 30, color: Colors.white) //profile
         ],
-        color: Colors.blue.shade900,
-        buttonBackgroundColor: Colors.blue.shade900,
+        color: primaryColor,
+        buttonBackgroundColor: primaryColor,
         backgroundColor: Colors.white,
         animationCurve: Curves.easeInOut,
         animationDuration: Duration(milliseconds: 600),

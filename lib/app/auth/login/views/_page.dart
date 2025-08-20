@@ -1,5 +1,4 @@
-import 'package:empireone/_static/lib.dart';
-import 'package:empireone/app/auth/login/views/_views.dart';
+import 'package:empireone/app/auth/login/login.dart';
 import 'package:flutter/material.dart';
 
 class AuthLoginPage extends StatefulWidget {
@@ -12,19 +11,25 @@ class AuthLoginPage extends StatefulWidget {
 class _AuthLoginPageState extends State<AuthLoginPage> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(backgroundImage), // Your image path
-            fit: BoxFit.cover, // Adjust as needed (cover, contain, fill, etc.)
-          ),
-        ),
-        child: Center(
-          child: Padding(
-            padding: EdgeInsets.all(15),
-            child: LoginForm(),
-          ),
+    return SafeArea(
+      child: Scaffold(
+        body: Stack(
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                backgroundImage, // replace with your GIF path
+                fit: BoxFit.cover,
+              ),
+            ),
+            Center(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
+                child: SingleChildScrollView(
+                  child: LoginForm(),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

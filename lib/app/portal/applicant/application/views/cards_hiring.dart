@@ -9,6 +9,8 @@ class CardsHiring extends StatefulWidget {
 }
 
 class _CardsHiringState extends State<CardsHiring> {
+  bool _expanded = false; // Track accordion state
+
   @override
   Widget build(BuildContext context) {
     return Card(
@@ -16,7 +18,6 @@ class _CardsHiringState extends State<CardsHiring> {
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           const ListTile(
-            // leading: Icon(Icons.album),
             title: Text(
               'Hiring Urgent: Non Voice CSR!',
               style: TextStyle(
@@ -24,121 +25,100 @@ class _CardsHiringState extends State<CardsHiring> {
                 color: Color.fromARGB(255, 22, 96, 157),
               ),
             ),
-            // trailing: Text('data'),
-            subtitle: SizedBox(
-              width: double.infinity,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Title Subtitle',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  Row(
-                    children: [
-                      Card(
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(
-                            color: Colors.purple,
-                            width: 2, // Outline color
-                          ),
-                          borderRadius: BorderRadius.all(
-                              Radius.circular(10)), // Fixed radius
-                        ),
-                        child: Padding(
-                          padding: EdgeInsets.fromLTRB(10, 5, 10, 5),
-                          child: Text(
-                            'Vacant: 20',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Card(
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(
-                            color: Colors.blue,
-                            width: 2, // Outline color
-                          ),
-                          borderRadius: BorderRadius.all(
-                              Radius.circular(10)), // Fixed radius
-                        ),
-                        child: Padding(
-                          padding: EdgeInsets.fromLTRB(10, 5, 10, 5),
-                          child: Text(
-                            'Applicants: 50',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Card(
-                        shape: RoundedRectangleBorder(
-                          side: BorderSide(
-                            color: Colors.green,
-                            width: 2, // Outline color
-                          ),
-                          borderRadius: BorderRadius.all(
-                              Radius.circular(10)), // Fixed radius
-                        ),
-                        child: Padding(
-                          padding: EdgeInsets.fromLTRB(10, 5, 10, 5),
-                          child: Text(
-                            'Passed: 50',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Text(
-                      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book.")
-                ],
-              ),
+            subtitle: Text(
+              'Title Subtitle',
+              style: TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
-          Padding(
-            padding: EdgeInsets.all(10),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: <Widget>[
-                TextButton(
-                  child: const Text('Show More'),
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => ShowMoreHiring(),
-                      ),
-                    );
-                  },
+          Row(
+            children: [
+              _buildStatCard("Vacant: 20", Colors.purple),
+              _buildStatCard("Applicants: 50", Colors.blue),
+              _buildStatCard("Passed: 50", Colors.green),
+            ],
+          ),
+
+          Container(
+            child: ExpansionTile(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+                side: BorderSide.none, // remove default black divider
+              ),
+              collapsedShape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+                side: BorderSide.none,
+              ),
+              initiallyExpanded: false,
+              title: const Text(
+                "",
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.blue,
                 ),
-                const SizedBox(width: 8),
-                OutlinedButton(
-                  style: OutlinedButton.styleFrom(
-                    side: BorderSide(
-                        color: Color.fromARGB(255, 22, 96, 157),
-                        width: 2), // Outline color
-                    foregroundColor:
-                        Color.fromARGB(255, 22, 96, 157), // Text color
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              ),
+              children: [
+                const Padding(
+                  padding: EdgeInsets.all(8.0),
+                  child: Text(
+                    "This is the detailed content inside the accordion.",
                   ),
-                  child: const Text('Apply Now'),
-                  onPressed: () {
-                    /* ... */
-                  },
                 ),
-                const SizedBox(width: 8),
+                const SizedBox(height: 8.0),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: <Widget>[
+                    TextButton(
+                      child: const Text('Show More'),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => ShowMoreHiring(),
+                          ),
+                        );
+                      },
+                    ),
+                    const SizedBox(width: 8),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        side: const BorderSide(
+                          color: Color.fromARGB(255, 22, 96, 157),
+                          width: 2,
+                        ),
+                        foregroundColor: const Color.fromARGB(255, 22, 96, 157),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 20, vertical: 12),
+                      ),
+                      child: const Text('Apply Now'),
+                      onPressed: () {
+                        // TODO: Handle apply action
+                      },
+                    ),
+                    const SizedBox(width: 8),
+                  ],
+                ),
+                const SizedBox(height: 8),
               ],
             ),
-          ),
+          )
         ],
+      ),
+    );
+  }
+
+  Widget _buildStatCard(String text, Color color) {
+    return Card(
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: color, width: 2),
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(10, 5, 10, 5),
+        child: Text(
+          text,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
       ),
     );
   }

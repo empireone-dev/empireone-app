@@ -1,6 +1,5 @@
 import 'package:empireone/app/auth/auth.dart';
 import 'package:flutter/material.dart';
-
 void main() {
   runApp(const MyApp());
 }
@@ -19,7 +18,9 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const AuthLoginPage(),
+      home: SafeArea(
+        child: AuthLoginPage(),
+      ),
     );
   }
 }

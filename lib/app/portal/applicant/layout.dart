@@ -1,4 +1,5 @@
 import 'package:empireone/_static/lib.dart';
+import 'package:empireone/app/portal/applicant/profile/views/applicant_profile.dart';
 import 'package:empireone/app/portal/portal.dart';
 import 'package:flutter/material.dart';
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
@@ -19,7 +20,7 @@ class _ApplicantLayoutState extends State<ApplicantLayout> {
     print('applicant');
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.blue.shade900,
+        backgroundColor: primaryColor,
         title: Text(
           'Hi Marlou',
           style: TextStyle(color: Colors.white),
@@ -50,8 +51,8 @@ class _ApplicantLayoutState extends State<ApplicantLayout> {
           Icon(Icons.account_circle_outlined,
               size: 30, color: Colors.white) //profile
         ],
-        color: Colors.blue.shade900,
-        buttonBackgroundColor: Colors.blue.shade900,
+        color: primaryColor,
+        buttonBackgroundColor: primaryColor,
         backgroundColor: Colors.white,
         animationCurve: Curves.easeInOut,
         animationDuration: Duration(milliseconds: 600),
@@ -74,7 +75,7 @@ class _ApplicantLayoutState extends State<ApplicantLayout> {
                 if (_page == 0) ApplicantPage(),
                 if (_page == 1) Text('applicant2'),
                 if (_page == 2) Text('applicant3'),
-                if (_page == 3) Text('applicant4'),
+                if (_page == 3) const ProfileApplicantProfile(),
               ],
             ),
           ),

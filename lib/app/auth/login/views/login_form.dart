@@ -1,4 +1,4 @@
-import 'package:empireone/app/auth/register/views/_views.dart';
+import 'package:empireone/app/auth/auth.dart';
 import 'package:empireone/app/portal/portal.dart';
 import 'package:flutter/material.dart';
 
@@ -30,6 +30,7 @@ class _LoginFormState extends State<LoginForm> {
             padding: EdgeInsets.fromLTRB(10, 0, 10, 0),
             child: Column(
               children: [
+                
                 TextFormField(
                   controller: _emailController,
                   style: const TextStyle(
@@ -103,11 +104,14 @@ class _LoginFormState extends State<LoginForm> {
                   height: 10,
                 ),
                 SizedBox(
+                  height: 20,
+                ),
+                SizedBox(
                   width: double.infinity,
                   height: 50,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.blue.shade900,
+                      backgroundColor: primaryColor,
                       foregroundColor: Colors.white,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(
@@ -142,6 +146,43 @@ class _LoginFormState extends State<LoginForm> {
                   ),
                 ),
                 SizedBox(
+                  height: 5,
+                ),
+                Text(
+                  'Continue login with',
+                  style: TextStyle(color: Colors.white),
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                      onPressed: () {
+                        // TODO: Implement Google login
+                      },
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image.asset(
+                            'assets/images/google_logo.png',
+                            width: 40,
+                            height: 40,
+                          ),
+                          SizedBox(
+                              width: 10), // Add space between icon and text
+                          Text(
+                            'Login with Google',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      )),
+                ),
+                SizedBox(
                   height: 20,
                 ),
                 Row(
@@ -159,7 +200,7 @@ class _LoginFormState extends State<LoginForm> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => PersonalInformation()),
+                              builder: (context) => PersonalInformationPage()),
                         );
                       },
                       child: Text(
